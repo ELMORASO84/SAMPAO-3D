@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pruebas · SAMPAO 3D</title>
+<style>body{font:15px system-ui,sans-serif;margin:16px;background:#111;color:#eee}li.ok{color:#5fd38d}li.fail{color:#ff7a6b}</style></head>
+<body>
+<h1>Pruebas del motor de cálculo</h1>
+<p id="sum"></p><ul id="out"></ul>
+<script type="module">
+import { runCases } from './calc.cases.js';
+const r = runCases();
+const out = document.getElementById('out');
+let ok = 0;
+for (const c of r) {
+  if (c.ok) ok++;
+  const li = document.createElement('li');
+  li.className = c.ok ? 'ok' : 'fail';
+  li.textContent = c.ok ? `✓ ${c.name}` : `✗ ${c.name}: obtuvo ${c.got}, esperaba ${c.want}`;
+  out.appendChild(li);
+}
+document.getElementById('sum').textContent = `${ok}/${r.length} pruebas correctas`;
+</script>
+</body>
+</html>
