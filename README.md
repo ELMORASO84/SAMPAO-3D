@@ -2,7 +2,7 @@
 
 Calculadora de costos y gestor de proyectos para impresión 3D. Es una PWA (app web instalable) hecha con HTML, CSS y JavaScript puro: no necesita compilar nada ni instalar dependencias.
 
-**App:** https://elmoraso84.github.io/sampao-3d/
+**App:** https://elmoraso84.github.io/SAMPAO-3D/
 
 ## Qué hace
 
@@ -19,7 +19,7 @@ Calculadora de costos y gestor de proyectos para impresión 3D. Es una PWA (app 
 
 1. En el repositorio: **Settings → Pages**.
 2. En *Source* elige **Deploy from a branch**, rama **main**, carpeta **/ (root)** y pulsa **Save**.
-3. En uno o dos minutos la app queda en `https://elmoraso84.github.io/sampao-3d/`.
+3. En uno o dos minutos la app queda en `https://elmoraso84.github.io/SAMPAO-3D/`.
 
 ## Instalar en el teléfono
 
@@ -30,7 +30,7 @@ Calculadora de costos y gestor de proyectos para impresión 3D. Es una PWA (app 
 
 ## Publicar cambios
 
-Cada cambio que llega a `main` se publica solo. Si cambias archivos, sube el número de `CACHE` en `sw.js` (por ejemplo `sampao3d-v1.0.1`) para que los teléfonos descarguen la versión nueva; la app mostrará “Hay una actualización”.
+Cada cambio que llega a `main` se publica solo. Si cambias archivos, sube el número de `CACHE` en `sw.js` (por ejemplo `sampao3d-v1.1.1`) para que los teléfonos descarguen la versión nueva; la app mostrará “Hay una actualización”.
 
 ## Estructura
 
@@ -53,7 +53,7 @@ tests/                  pruebas del motor de cálculo
 
 ## Pruebas
 
-Abre `tests/calc.test.html` en el navegador (desde la app publicada: `/sampao-3d/tests/calc.test.html`) o ejecuta `node tests/node-runner.mjs`.
+Abre `tests/calc.test.html` en el navegador (desde la app publicada: `/SAMPAO-3D/tests/calc.test.html`) o ejecuta `node tests/node-runner.mjs`.
 
 ## Fórmulas
 

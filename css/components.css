@@ -212,3 +212,30 @@ details.more[open] summary { margin-bottom: 8px; }
 .about { text-align: center; color: var(--muted); font-size: .85rem; padding: 12px 8px 24px; }
 .about .credit { font-size: .72rem; opacity: .7; margin-top: 18px; }
 .welcome p { margin: 6px 0; }
+
+/* Asistente de primera configuración */
+body.wizard-mode .tabbar { display: none; }
+body.wizard-mode .view { padding-bottom: calc(110px + var(--safe-b)); }
+.setup h1 { font-size: 1.5rem; margin: 14px 0 8px; }
+.setup-top { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+.link-btn { background: none; border: 0; color: var(--primary); font: inherit; font-weight: 600; padding: 8px 4px; cursor: pointer; }
+.progress { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--primary); border-radius: 99px; transition: width .3s; }
+.setup-body { margin-top: 8px; }
+.setup-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: space-between; gap: 12px; max-width: 640px; margin: 0 auto; padding: 12px 14px calc(12px + var(--safe-b)); background: var(--surface); border-top: 1px solid var(--border); }
+.setup-nav .btn { flex: 1; }
+.setup-nav .btn.primary { flex: 2; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 12px; }
+.pill { min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.pill:active { background: var(--primary-soft); }
+.calc-line { padding: 10px 12px; border-radius: 10px; background: var(--primary-soft); color: var(--text); }
+.calc-line:empty { display: none; }
+.summary { display: grid; gap: 6px; margin: 12px 0; }
+.summary > div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+.summary span { color: var(--muted); }
+.steps { margin: 8px 0; padding-left: 22px; }
+.steps li { margin: 6px 0; }
+.ok-line { color: var(--good); font-weight: 600; }
+.install-card { border-color: var(--primary); }
+.install-card .row h2 { margin: 0; }
+.setup-again { margin: 0 0 14px; }

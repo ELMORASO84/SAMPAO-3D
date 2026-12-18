@@ -5,6 +5,8 @@ import { field, select, toggle, segmented, bindInputs, toast, icon, $, confirmBo
 import { money, setCurrency, esc, dateLabel } from '../format.js';
 import { exportJSON, exportProjectsCSV, exportExpensesCSV, importJSON, importExpensesCSV } from '../backup.js';
 import { applyTheme, APP_VERSION } from '../app.js';
+import { installBlockHTML, promptInstall } from '../install.js';
+import { restartSetup } from './setup.js';
 
 const helper = { printerPrice: 0, yearlyParts: 0, lifeYears: 3, hoursPerYear: 1000, printerIndex: 0 };
 const openState = {};
@@ -24,6 +26,7 @@ export function renderSettings(root) {
   root.innerHTML = `
   <header class="top"><h1>Ajustes</h1></header>
   <p class="muted small pad">Estos son los valores por defecto de cada cotización nueva. Puedes cambiarlos también al cotizar.</p>
+  <button type="button" class="btn ghost block setup-again" data-action="setup-again">Repetir la configuración guiada</button>
 
   ${sec('moneda', 'Moneda y formato', `
     <div class="grid2">
@@ -128,6 +131,8 @@ export function renderSettings(root) {
 
   ${sec('apariencia', 'Apariencia', segmented('theme', s.theme, [{ value: 'auto', label: 'Automático' }, { value: 'light', label: 'Claro' }, { value: 'dark', label: 'Oscuro' }]))}
 
+  ${sec('instalar', 'Instalar la app', `<div id="install-block">${installBlockHTML()}</div>`)}
+
   ${sec('respaldo', 'Respaldo de datos', `
     <p class="muted small">Tus datos viven solo en este teléfono. Exporta un respaldo seguido y guárdalo en tu nube o correo.${s.lastBackupAt ? ` Último respaldo: ${dateLabel(s.lastBackupAt.slice(0, 10))}.` : ' Aún no has hecho un respaldo.'}</p>
     <div class="stack">
@@ -175,6 +180,8 @@ export function renderSettings(root) {
     const i = Number(b.dataset.index);
     try {
       switch (a) {
+        case 'setup-again': restartSetup(); s.setupDone = false; save(); location.hash = '#/configurar'; return;
+        case 'install-app': await promptInstall(); break;
         case 'theme': s.theme = b.dataset.value; applyTheme(s.theme); break;
         case 'use-rate': s[b.dataset.target] = Math.round(hourlyRate(s.rateHelper.monthlyIncome, s.rateHelper.billableHours) * 100) / 100; toast('Tarifa actualizada'); break;
         case 'use-mh': {

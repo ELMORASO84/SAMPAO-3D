@@ -4,6 +4,8 @@ import { calcQuote } from '../calc.js';
 import { icon, $ } from '../ui.js';
 import { money, monthKey, monthLabel, shiftMonth, todayISO, dateLabel, esc } from '../format.js';
 import { statusLabel } from './projects.js';
+import { isInstalled, installBlockHTML, promptInstall, onInstallChange } from '../install.js';
+import { save } from '../store.js';
 
 let month = monthKey(todayISO());
 
@@ -58,6 +60,7 @@ export function renderDashboard(root) {
 
   root.innerHTML = `
   <header class="top brand"><div class="logo"><img src="icons/favicon.svg" alt="" width="28" height="28"><h1>SAMPAO 3D</h1></div></header>
+  ${!isInstalled() && !st.settings.installHintHidden ? `<section class="card install-card" id="install-card"><div class="row"><h2>Instala SAMPAO 3D en tu celular</h2><button type="button" class="icon-btn" data-action="hide-install" aria-label="Ocultar">✕</button></div><div id="install-block">${installBlockHTML()}</div></section>` : ''}
   ${backupDue(st) ? `<a class="alert warn" href="#/ajustes#respaldo">${icon('alert')} ${st.settings.lastBackupAt ? 'Hace tiempo que no exportas un respaldo.' : 'Aún no has exportado un respaldo de tus datos.'} Tócalo para hacerlo ahora.</a>` : ''}
   <div class="month-nav">
     <button type="button" class="icon-btn" data-action="prev" aria-label="Mes anterior">${icon('left')}</button>
@@ -95,9 +98,20 @@ export function renderDashboard(root) {
 
   ${!st.projects.length ? `<section class="card welcome"><h2>Bienvenido</h2><p>1. Revisa tus tarifas, materiales e impresora en <a href="#/ajustes">Ajustes</a>.</p><p>2. Crea tu primera cotización en <a href="#/cotizar">Cotizar</a>.</p><p>3. Registra tus compras en <a href="#/gastos">Gastos</a> para ver tu ganancia real.</p></section>` : ''}`;
 
+  const offInstall = onInstallChange(() => { const x = $('#install-block', root); if (x) x.innerHTML = installBlockHTML(); else offInstall(); });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-action]');
     if (!b) return;
+    if (b.dataset.action === 'install-app') {
+      promptInstall().then(() => { const x = $('#install-block', root); if (x) x.innerHTML = installBlockHTML(); });
+      return;
+    }
+    if (b.dataset.action === 'hide-install') {
+      st.settings.installHintHidden = true;
+      save();
+      const c = $('#install-card', root); if (c) c.remove();
+      return;
+    }
     if (b.dataset.action === 'prev') month = shiftMonth(month, -1);
     else if (b.dataset.action === 'next') month = shiftMonth(month, 1);
     else return;
