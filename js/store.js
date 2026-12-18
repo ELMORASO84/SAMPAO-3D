@@ -50,6 +50,8 @@ export function defaultSettings() {
     expenseCategories: ['Filamento', 'Repuestos', 'Electricidad', 'Herramientas', 'Envíos', 'Publicidad', 'Otros'],
     backupReminderDays: 14,
     lastBackupAt: null,
+    setupDone: false,
+    installHintHidden: false,
   };
 }
 

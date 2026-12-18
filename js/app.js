@@ -7,8 +7,10 @@ import { renderQuote, startNew } from './views/quote.js';
 import { renderProjects, renderProjectDetail } from './views/projects.js';
 import { renderExpenses } from './views/expenses.js';
 import { renderSettings } from './views/settings.js';
+import { renderSetup } from './views/setup.js';
+import './install.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 const TABS = [
   { route: 'inicio', label: 'Inicio', icon: 'home' },
@@ -42,6 +44,11 @@ function route() {
   const [pathPart, anchor] = raw.split('#');
   const [path, query] = pathPart.split('?');
   const [name, id] = path.split('/');
+  if (!get().settings.setupDone && name !== 'configurar') {
+    location.replace('#/configurar');
+    return;
+  }
+  if (name !== 'configurar') document.body.classList.remove('wizard-mode');
   const view = freshView();
   let tab = name || 'inicio';
 
@@ -55,6 +62,7 @@ function route() {
     case 'proyecto': renderProjectDetail(view, id); tab = 'proyectos'; break;
     case 'gastos': renderExpenses(view); break;
     case 'ajustes': renderSettings(view); break;
+    case 'configurar': renderSetup(view); break;
     default: renderDashboard(view); tab = 'inicio';
   }
   document.querySelectorAll('#tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.route === tab));

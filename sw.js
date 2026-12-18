@@ -1,6 +1,6 @@
 // SAMPAO 3D · Service worker: guarda la app en caché para que abra sin internet.
 // Al publicar cambios, sube el número de CACHE para que los teléfonos descarguen la versión nueva.
-const CACHE = 'sampao3d-v1.0.0';
+const CACHE = 'sampao3d-v1.1.0';
 const FILES = [
   './',
   './index.html',
@@ -15,6 +15,8 @@ const FILES = [
   './js/format.js',
   './js/backup.js',
   './js/ui.js',
+  './js/install.js',
+  './js/views/setup.js',
   './js/views/dashboard.js',
   './js/views/quote.js',
   './js/views/projects.js',

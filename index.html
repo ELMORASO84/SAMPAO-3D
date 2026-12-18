@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <script>
+    // Guarda el aviso de instalación de Android si llega antes de que cargue la app.
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__sampaoInstallEvt = e; });
     // Aplica el tema guardado antes de pintar, para evitar un destello blanco en modo oscuro.
     try { var d = JSON.parse(localStorage.getItem('sampao3d:v1')); if (d && d.settings && d.settings.theme) document.documentElement.dataset.theme = d.settings.theme; } catch (e) {}
   </script>
